@@ -5,3 +5,7 @@
 [Be my best friend?](https://harunmetro.github.io/Personal-Projects/Project-1/run-test.html)
 
 A retro-style interactive page with playful Yes/No buttons.
+
+## Project 2 
+
+[Arabic words training](https://harunmetro.github.io/Personal-Projects/Arabic-words/body.html)

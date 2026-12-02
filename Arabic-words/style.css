@@ -1,0 +1,206 @@
+:root {
+    --background: #faf8f3;
+    --text: #1f2a24;
+    --card: #ffffff;
+    --accent: #1d6b4f;
+    --muted: #6b756f;
+    --border: #d9d4c7;
+    --correct: #2e8b57;
+    --incorrect: #c0392b;
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #14201b;
+        --text: #eef3ef;
+        --card: #1e2d26;
+        --accent: #5fc79b;
+        --muted: #9fb0a7;
+        --border: #34473d;
+        color-scheme: dark;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 14px 14px 20px;
+    background: var(--background);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+h1 {
+    margin: 0 0 4px;
+    font-size: 20px;
+}
+
+.sub {
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.tabs,
+.row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.row.centered {
+    justify-content: center;
+}
+
+button,
+select {
+    padding: 9px 13px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+button.on {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.ar {
+    direction: rtl;
+    font-family: "Amiri", "Traditional Arabic", "Geeza Pro",
+        "Noto Naskh Arabic", serif;
+}
+
+#flip {
+    height: 230px;
+    margin: 6px 0 12px;
+    perspective: 900px;
+}
+
+.fc {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.45s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.fc.flipped {
+    transform: rotateY(180deg);
+}
+
+.face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--card);
+    text-align: center;
+    backface-visibility: hidden;
+}
+
+.face.back {
+    transform: rotateY(180deg);
+}
+
+.big {
+    font-size: 56px;
+    line-height: 1.5;
+}
+
+.en {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.hint {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat {
+    margin: 6px 0;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.tile {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 12px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.tile.ar {
+    font-size: 28px;
+}
+
+.tile.selected {
+    outline: 3px solid var(--accent);
+}
+
+.tile.done {
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+.tile.wrong {
+    outline: 3px solid var(--incorrect);
+}
+
+.options {
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.options button {
+    padding: 13px;
+    font-size: 18px;
+}
+
+.good {
+    background: var(--correct) !important;
+    color: #ffffff;
+}
+
+.wrong {
+    background: var(--incorrect) !important;
+    color: #ffffff;
+}
+
+.qbox {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--card);
+    text-align: center;
+}
