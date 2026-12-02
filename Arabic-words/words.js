@@ -19,40 +19,6 @@ const words = [
 ["صَلَاْةٌ","prayer",3],["فَجْرٌ","fajr ",3],["ظُهْرٌ","duhr",3],["عَصْرٌ","asr",3],["مَغْرِبٌ","maghrib",3],["عِشَاْءٌ","isha",3]
 ];
 
-
-// WORDS WITHOUT HARAKAT
-
-function removeHarakat(word) {
-    return word.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, "");
-}
-
-// Create a copy of the original words without harakat
-const wordsWithoutHarakat = words.map(([arabic, english, lesson]) => [
-    removeHarakat(arabic),
-    english,
-    lesson
-]);
-
-// Connect the original Arabic words to their versions without harakat
-const arabicWithoutHarakat = new Map(
-    words.map((word, index) => [
-        word[0],
-        wordsWithoutHarakat[index][0]
-    ])
-);
-
-// Choose which version to display
-let showHarakat = true;
-
-function getArabicDisplay(arabic) {
-    if (showHarakat) {
-        return arabic;
-    }
-
-    return arabicWithoutHarakat.get(arabic) ?? removeHarakat(arabic);
-}
-
-
 // LESSON NAMES
 
 const lessonNames = {
@@ -71,6 +37,7 @@ function shuffle(items) {
 
     for (let index = shuffled.length - 1; index > 0; index--) {
         const randomIndex = Math.floor(Math.random() * (index + 1));
+
         [shuffled[index], shuffled[randomIndex]] =
             [shuffled[randomIndex], shuffled[index]];
     }
@@ -100,10 +67,101 @@ let wordsToRepeat = [];
 let totalWords = 0;
 let roundNumber = 1;
 
+// LOCAL STORAGE - SAVE AND LOAD PROGRESS
+
+const STORAGE_KEY = "madinaArabicProgress";
+
+function saveProgress() {
+    // Only save flashcard progress
+    if (gameMode !== "flash") return;
+
+    const progress = {
+        lesson: getElement("#lesson").value,
+        gameMode: gameMode,
+        deck: deck,
+        cardIndex: cardIndex,
+        knownWords: knownWords,
+        wordsToRepeat: wordsToRepeat,
+        totalWords: totalWords,
+        roundNumber: roundNumber,
+        firstSide: firstSide
+    };
+
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch (error) {
+        console.error("Could not save progress:", error);
+    }
+}
+
+function loadProgress() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+        if (!saved) return false;
+
+        // Check that the saved data is valid
+        if (
+            !Array.isArray(saved.deck) ||
+            !Array.isArray(saved.wordsToRepeat) ||
+            !Number.isInteger(saved.cardIndex) ||
+            saved.cardIndex < 0 ||
+            !Number.isInteger(saved.knownWords) ||
+            !Number.isInteger(saved.totalWords) ||
+            !Number.isInteger(saved.roundNumber) ||
+            !["arabic", "english"].includes(saved.firstSide)
+        ) {
+            return false;
+        }
+
+        // Check that the saved words actually exist
+        const validWord = (word) =>
+            Array.isArray(word) &&
+            words.some((original) =>
+                original[0] === word[0] &&
+                original[1] === word[1] &&
+                original[2] === word[2]
+            );
+
+        if (
+            !saved.deck.every(validWord) ||
+            !saved.wordsToRepeat.every(validWord) ||
+            saved.cardIndex > saved.deck.length
+        ) {
+            return false;
+        }
+
+        getElement("#lesson").value = String(saved.lesson);
+
+        // Make sure the saved lesson exists
+        if (getElement("#lesson").value !== String(saved.lesson)) {
+            return false;
+        }
+
+        gameMode = "flash";
+        deck = saved.deck;
+        cardIndex = saved.cardIndex;
+        knownWords = saved.knownWords;
+        wordsToRepeat = saved.wordsToRepeat;
+        totalWords = saved.totalWords;
+        roundNumber = saved.roundNumber;
+        firstSide = saved.firstSide;
+
+        return true;
+
+    } catch (error) {
+        console.error("Could not load progress:", error);
+        localStorage.removeItem(STORAGE_KEY);
+        return false;
+    }
+}
+
 // PAGE BUTTONS
 
 getElement("#lesson").innerHTML = Object.entries(lessonNames)
-    .map(([number, name]) => `<option value="${number}">${name}</option>`)
+    .map(([number, name]) =>
+        `<option value="${number}">${name}</option>`
+    )
     .join("");
 
 getElement("#modes").innerHTML = [
@@ -121,27 +179,6 @@ document.querySelectorAll("[data-mode]").forEach((button) => {
     };
 });
 
-
-// HARAKAT TOGGLE
-
-getElement("#harakat-toggle").onclick = () => {
-
-    // Switch between the two versions
-    showHarakat = !showHarakat;
-
-    // Update button text
-    getElement("#harakat-toggle").textContent =
-        showHarakat ? "Harakat: On" : "Harakat: Off";
-
-    // Update all currently visible Arabic words
-    document.querySelectorAll("[data-arabic]").forEach((element) => {
-
-        const originalWord = element.dataset.arabic;
-
-        element.textContent = getArabicDisplay(originalWord);
-    });
-};
-
 getElement("#lesson").onchange = startGame;
 getElement("#shuf").onclick = startGame;
 
@@ -149,7 +186,10 @@ getElement("#shuf").onclick = startGame;
 
 function startGame() {
     document.querySelectorAll("[data-mode]").forEach((button) => {
-        button.classList.toggle("on", button.dataset.mode === gameMode);
+        button.classList.toggle(
+            "on",
+            button.dataset.mode === gameMode
+        );
     });
 
     deck = shuffle(getWordsForLesson());
@@ -162,11 +202,18 @@ function startGame() {
     roundNumber = 1;
 
     if (gameMode === "flash") {
+        saveProgress();
         showFlashcard();
-    } else if (gameMode === "match") {
-        showMatchGame();
+
     } else {
-        showQuiz();
+        // Remove old flashcard progress when starting another mode
+        localStorage.removeItem(STORAGE_KEY);
+
+        if (gameMode === "match") {
+            showMatchGame();
+        } else {
+            showQuiz();
+        }
     }
 }
 
@@ -188,12 +235,17 @@ function showFlashcard() {
 
             roundNumber++;
 
+            // Save the new round
+            saveProgress();
+
             showFlashcard();
 
             return;
         }
 
         // All words have been learned
+        localStorage.removeItem(STORAGE_KEY);
+
         getElement("#app").innerHTML = `
             <div class="qbox">
                 <div class="en">Congratulations!</div>
@@ -202,7 +254,7 @@ function showFlashcard() {
 
                 <p>Total rounds: ${roundNumber}</p>
 
-                <button id="play-again">Play again</button>
+                <p><button id="play-again">Play again</button></p>
             </div>
         `;
 
@@ -213,19 +265,23 @@ function showFlashcard() {
 
     const word = deck[cardIndex];
 
-const arabicSide = `
-    <div class="big ar" data-arabic="${word[0]}">
-        ${getArabicDisplay(word[0])}
-    </div>`;
-const englishSide = `<div class="en">${word[1]}</div>`;
+    const arabicSide = `<div class="big ar">${word[0]}</div>`;
+    const englishSide = `<div class="en">${word[1]}</div>`;
 
-    const front = firstSide === "arabic" ? arabicSide : englishSide;
-    const back = firstSide === "arabic" ? englishSide : arabicSide;
+    const front = firstSide === "arabic"
+        ? arabicSide
+        : englishSide;
+
+    const back = firstSide === "arabic"
+        ? englishSide
+        : arabicSide;
 
     getElement("#app").innerHTML = `
         <div class="row centered">
             <button id="change-direction">
-                ${firstSide === "arabic" ? "Arabic → English" : "English → Arabic"} ⇄
+                ${firstSide === "arabic"
+                    ? "Arabic → English"
+                    : "English → Arabic"} ⇄
             </button>
         </div>
 
@@ -236,12 +292,16 @@ const englishSide = `<div class="en">${word[1]}</div>`;
 
         <div id="flip">
             <div class="fc" id="flashcard">
+
                 <div class="face">
                     ${front}
                     <div class="hint">tap to flip</div>
                 </div>
 
-                <div class="face back">${back}</div>
+                <div class="face back">
+                    ${back}
+                </div>
+
             </div>
         </div>
 
@@ -251,31 +311,43 @@ const englishSide = `<div class="en">${word[1]}</div>`;
         </div>
     `;
 
+    // Change Arabic / English direction
     getElement("#change-direction").onclick = () => {
-        firstSide = firstSide === "arabic" ? "english" : "arabic";
+
+        firstSide = firstSide === "arabic"
+            ? "english"
+            : "arabic";
+
+        saveProgress();
+
         showFlashcard();
     };
 
+    // Flip the card
     getElement("#flashcard").onclick = () => {
         getElement("#flashcard").classList.toggle("flipped");
     };
 
-    // Save this word for the next round
+    // AGAIN: Save this word for the next round
     getElement("#again").onclick = () => {
 
         wordsToRepeat.push(word);
 
         cardIndex++;
 
+        saveProgress();
+
         showFlashcard();
     };
 
-    // This word is learned, so don't repeat it
+    // GOT IT: This word is learned
     getElement("#got-it").onclick = () => {
 
         knownWords++;
 
         cardIndex++;
+
+        saveProgress();
 
         showFlashcard();
     };
@@ -285,6 +357,7 @@ const englishSide = `<div class="en">${word[1]}</div>`;
 
 function showMatchGame() {
     const selectedWords = deck.slice(0, 6);
+
     let selectedButton = null;
     let pairsLeft = selectedWords.length;
     let numberOfTries = 0;
@@ -295,6 +368,7 @@ function showMatchGame() {
             text: word[0],
             isArabic: true
         })),
+
         ...selectedWords.map((word) => ({
             key: word[0],
             text: word[1],
@@ -302,31 +376,29 @@ function showMatchGame() {
         }))
     ]);
 
+    getElement("#app").innerHTML = `
+        <div class="stat" id="match-status">
+            Match each Arabic word with its meaning
+        </div>
 
-getElement("#app").innerHTML = `
-    <div class="stat" id="match-status">
-        Match each Arabic word with its meaning
-    </div>
+        <div class="grid">
+            ${tiles.map((tile, index) =>
+                `<button class="tile${tile.isArabic ? " ar" : ""}"
+                    data-index="${index}">
+                    ${tile.text}
+                </button>`
+            ).join("")}
+        </div>
 
-    <div class="grid">
-        ${tiles.map((tile, index) =>
-            `<button
-                class="tile${tile.isArabic ? " ar" : ""}"
-                data-index="${index}"
-                ${tile.isArabic ? `data-arabic="${tile.text}"` : ""}
-            >
-                ${tile.isArabic ? getArabicDisplay(tile.text) : tile.text}
-            </button>`
-        ).join("")}
-    </div>
-
-    <p><button id="new-round">New round</button></p>`;
-
+        <p><button id="new-round">New round</button></p>
+    `;
 
     getElement("#new-round").onclick = startGame;
 
     document.querySelectorAll(".tile").forEach((button) => {
+
         button.onclick = () => {
+
             const currentTile = tiles[Number(button.dataset.index)];
 
             if (selectedButton === null) {
@@ -341,7 +413,9 @@ getElement("#app").innerHTML = `
                 return;
             }
 
-            const firstTile = tiles[Number(selectedButton.dataset.index)];
+            const firstTile =
+                tiles[Number(selectedButton.dataset.index)];
+
             numberOfTries++;
 
             const isMatch =
@@ -349,23 +423,32 @@ getElement("#app").innerHTML = `
                 firstTile.isArabic !== currentTile.isArabic;
 
             if (isMatch) {
+
                 selectedButton.classList.remove("selected");
                 selectedButton.classList.add("done");
+
                 button.classList.add("done");
+
                 selectedButton = null;
+
                 pairsLeft--;
 
                 if (pairsLeft === 0) {
                     getElement("#match-status").textContent =
                         `Cleared in ${numberOfTries} tries!`;
                 }
+
             } else {
+
                 button.classList.add("wrong");
+
                 const firstButton = selectedButton;
+
                 setTimeout(() => {
                     button.classList.remove("wrong");
                     firstButton.classList.remove("selected");
                 }, 450);
+
                 selectedButton = null;
             }
         };
@@ -378,18 +461,26 @@ function showQuiz() {
     const questionCount = Math.min(deck.length, 15);
 
     if (cardIndex >= questionCount) {
+
         getElement("#app").innerHTML = `
             <div class="qbox">
                 <div class="en">Score: ${knownWords} / ${questionCount}</div>
+
                 <p><button id="play-again">Play again</button></p>
-            </div>`;
+            </div>
+        `;
 
         getElement("#play-again").onclick = startGame;
+
         return;
     }
 
     const word = deck[cardIndex];
-    const otherWords = words.filter((item) => item[1] !== word[1]);
+
+    const otherWords = words.filter(
+        (item) => item[1] !== word[1]
+    );
+
     const answers = shuffle([
         word,
         ...shuffle(otherWords).slice(0, 3)
@@ -397,34 +488,48 @@ function showQuiz() {
 
     getElement("#app").innerHTML = `
         <div class="stat">
-            Question ${cardIndex + 1} / ${questionCount} · score ${knownWords}
+            Question ${cardIndex + 1} / ${questionCount}
+            · score ${knownWords}
         </div>
+
         <div class="qbox">
-            <div class="big ar" data-arabic="${word[0]}"> ${getArabicDisplay(word[0])} </div>
+            <div class="big ar">${word[0]}</div>
         </div>
+
         <div class="options">
             ${answers.map((answer) =>
-                `<button data-answer="${answer[1]}">${answer[1]}</button>`
+                `<button data-answer="${answer[1]}">
+                    ${answer[1]}
+                </button>`
             ).join("")}
-        </div>`;
+        </div>
+    `;
 
     document.querySelectorAll(".options button").forEach((button) => {
+
         button.onclick = () => {
-            const isCorrect = button.dataset.answer === word[1];
+
+            const isCorrect =
+                button.dataset.answer === word[1];
 
             if (isCorrect) {
                 knownWords++;
             }
 
-            button.classList.add(isCorrect ? "good" : "wrong");
+            button.classList.add(
+                isCorrect ? "good" : "wrong"
+            );
 
-            document.querySelectorAll(".options button").forEach((answerButton) => {
-                answerButton.disabled = true;
+            document.querySelectorAll(".options button").forEach(
+                (answerButton) => {
 
-                if (answerButton.dataset.answer === word[1]) {
-                    answerButton.classList.add("good");
+                    answerButton.disabled = true;
+
+                    if (answerButton.dataset.answer === word[1]) {
+                        answerButton.classList.add("good");
+                    }
                 }
-            });
+            );
 
             setTimeout(() => {
                 cardIndex++;
@@ -434,4 +539,20 @@ function showQuiz() {
     });
 }
 
-startGame();
+// LOAD SAVED PROGRESS OR START A NEW GAME
+
+if (loadProgress()) {
+
+    document.querySelectorAll("[data-mode]").forEach((button) => {
+        button.classList.toggle(
+            "on",
+            button.dataset.mode === gameMode
+        );
+    });
+
+    showFlashcard();
+
+} else {
+
+    startGame();
+}
