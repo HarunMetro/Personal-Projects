@@ -1,3 +1,4 @@
+/* Theme colors: light mode is the default. */
 :root {
     --background: #faf8f3;
     --text: #1f2a24;
@@ -10,6 +11,7 @@
     color-scheme: light;
 }
 
+/* Replace theme variables when the device uses dark mode. */
 @media (prefers-color-scheme: dark) {
     :root {
         --background: #14201b;
@@ -22,10 +24,12 @@
     }
 }
 
+/* Use the border box model so padding and borders stay inside element widths. */
 * {
     box-sizing: border-box;
 }
 
+/* Limit the app width and provide a consistent mobile-friendly page layout. */
 body {
     max-width: 560px;
     margin: 0 auto;
@@ -35,6 +39,7 @@ body {
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+/* Header and subtitle typography. */
 h1 {
     margin: 0 0 4px;
     font-size: 20px;
@@ -46,6 +51,7 @@ h1 {
     font-size: 13px;
 }
 
+/* Arrange mode buttons and toolbar controls in wrapping rows. */
 .tabs,
 .row {
     display: flex;
@@ -54,10 +60,12 @@ h1 {
     margin-bottom: 12px;
 }
 
+/* Center the flashcard direction and answer controls. */
 .row.centered {
     justify-content: center;
 }
 
+/* Shared control appearance for buttons and lesson selection. */
 button,
 select {
     padding: 9px 13px;
@@ -69,24 +77,28 @@ select {
     cursor: pointer;
 }
 
+/* Highlight the currently selected game mode. */
 button.on {
     border-color: var(--accent);
     background: var(--accent);
     color: #ffffff;
 }
 
+/* Right-to-left Arabic text with preferred Arabic fonts. */
 .ar {
     direction: rtl;
     font-family: "Amiri", "Traditional Arabic", "Geeza Pro",
         "Noto Naskh Arabic", serif;
 }
 
+/* Give the flashcard 3D space and a fixed interaction height. */
 #flip {
     height: 230px;
     margin: 6px 0 12px;
     perspective: 900px;
 }
 
+/* Preserve 3D positioning and animate turns over 0.45 seconds. */
 .fc {
     position: relative;
     width: 100%;
@@ -96,10 +108,12 @@ button.on {
     cursor: pointer;
 }
 
+/* Rotate the complete card when JavaScript adds the flipped state. */
 .fc.flipped {
     transform: rotateY(180deg);
 }
 
+/* Shared front/back card face layout. */
 .face {
     position: absolute;
     inset: 0;
@@ -115,26 +129,31 @@ button.on {
     backface-visibility: hidden;
 }
 
+/* Turn the back face so it is visible after the card rotates. */
 .face.back {
     transform: rotateY(180deg);
 }
 
+/* Large text for Arabic words on cards and quiz questions. */
 .big {
     font-size: 56px;
     line-height: 1.5;
 }
 
+/* Prominent English meanings. */
 .en {
     font-size: 28px;
     font-weight: 600;
 }
 
+/* Small instruction text below card content. */
 .hint {
     margin-top: 8px;
     color: var(--muted);
     font-size: 12px;
 }
 
+/* Progress and status text shared across game modes. */
 .stat {
     margin: 6px 0;
     color: var(--muted);
@@ -142,12 +161,14 @@ button.on {
     text-align: center;
 }
 
+/* Two-column layout for the matching game. */
 .grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
 }
 
+/* Shared appearance and alignment for matching tiles. */
 .tile {
     min-height: 64px;
     display: flex;
@@ -159,44 +180,53 @@ button.on {
     text-align: center;
 }
 
+/* Increase Arabic text size inside matching tiles. */
 .tile.ar {
     font-size: 28px;
 }
 
+/* Outline the tile selected for a match attempt. */
 .tile.selected {
     outline: 3px solid var(--accent);
 }
 
+/* Fade and disable correctly matched tiles. */
 .tile.done {
     opacity: 0.25;
     pointer-events: none;
 }
 
+/* Outline a tile during a mismatched attempt. */
 .tile.wrong {
     outline: 3px solid var(--incorrect);
 }
 
+/* Stack quiz answer buttons with a gap. */
 .options {
     display: grid;
     gap: 8px;
     margin-top: 10px;
 }
 
+/* Make quiz options easier to tap and read. */
 .options button {
     padding: 13px;
     font-size: 18px;
 }
 
+/* Green answer state for correct answers. */
 .good {
     background: var(--correct) !important;
     color: #ffffff;
 }
 
+/* Red answer state for incorrect answers and mismatches. */
 .wrong {
     background: var(--incorrect) !important;
     color: #ffffff;
 }
 
+/* Card-style container for quiz questions and completion screens. */
 .qbox {
     padding: 18px;
     border: 1px solid var(--border);

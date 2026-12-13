@@ -1,97 +1,18 @@
-// WORDS
-// Add a word like this:
-// ["Arabic word", "English meaning", lesson number],
-
-const words = [
-
-    // LESSON 1
-
-    ["هَذَا","this",1],["مَا","what",1],
-    ["مَنْ","who",1],["نَعَمْ","yes",1],
-    ["لَا","no",1],["بَيْتٌ","house",1],
-    ["مَسْجِدٌ","mosque",1],["بَاْبٌ","door",1],
-    ["كِتَاْبٌ","book",1],["قَلَمٌ","pen",1],
-    ["مِفْتَاْحٌ","key",1],["مَكْتَبٌ","desk",1],
-    ["سَرِيْرٌ","bed",1],["كُرْسِيٌّ","chair",1],
-    ["قَمِيْصٌ","shirt",1],["نَجْمٌ","star",1],
-    ["طَبِيْبٌ","doctor",1],["وَلَدٌ","boy",1],
-    ["رَجُلٌ","man",1],["طَاْلِبٌ","student",1],
-    ["تَاْجِرٌ","merchant",1],["مُدَرِّسٌ","teacher",1],
-    ["كَلْبٌ","dog",1],["قِطٌّ","cat",1],
-    ["حِمَاْرٌ","donkey",1],["حِصَاْنٌ","horse",1],
-    ["جَمَلٌ","camel",1],["دِيْكٌ","rooster",1],
-    ["مِنْدِيْلٌ","handkerchief",1],
-
-    // LESSON 2
-
-    ["ذَلِكَ","that",2],["إِمَاْمٌ","imam",2],
-    ["حَجَرٌ","stone",2],["سُكَّرٌ","sugar",2],
-    ["لَبَنٌ","milk",2],
-
-    // LESSON 3
-
-    ["مَاْءُ","water",3],["قَمَرُ ","moon",3],
-    ["وَرَقٌ","paper",3],["مَكْسُوْرٌ","broken",3],
-    ["مَفْتُوْحٌ","open",3],["جَالِسٌ","sitting (not a verb)",3],
-    ["وَاقِفٌ","standing (not a verb)",3],
-    ["جَدِيْدٌ","new",3],["قَدِيْمٌ","old",3],
-    ["صَغِيْرٌ","small",3],["كَبِيْرٌ","big",3],
-    ["وَسِخٌ","dirty",3],["نَظِيْفٌ","clean",3],
-    ["بَاْرِدٌ","cold",3],["حَاْرٌّ","hot",3],
-    ["جَمِيْلٌ","beautiful",3],["ثَقِيْلٌ","heavy",3],
-    ["خَفِيْفٌ","light (weight)",3],["قَرِيْبٌ","near",3],
-    ["بَعِيْدٌ","far",3],["حُلْوٌ","sweet",3],
-    ["لَذِيْذٌ","delicious",3],["غَنِيٌّ","rich",3],
-    ["فَقِيْرٌ","poor",3],["مَرِيْضٌ","sick",3],
-    ["طَوِيْلٌ","tall",3],["قَصِيْرٌ","short",3],
-    ["تُفَّاْحٌ","apple",3],["دُكَّاْنٌ","shop",3],
-    ["دَفْتَرٌ","notebook",3],["أَبٌ","father",3],
-    ["أَخٌ","brother",3],["يَدٌ","hand",3],
-    ["عَيْنٌ","eye",3],["فَمٌ","mouth",3],
-    ["رَأْسٌ","head",3],["وَجْهٌ","face",3],
-    ["إِصْبَعٌ","finger",3],["ظُفْرٌ","fingernail",3],
-    ["صَدْرٌ","chest",3],["ظَهْرٌ","back",3],
-    ["جَنَّةٌ","garden",3],["ثَوْبٌ","clothing",3],
-    ["ذَهَبٌ","gold",3],["زَهْرَةٌ","flower",3],
-    ["سَمَكٌ","fish",3],["شَمْسٌ","sun",3],
-    ["هَوَاْءٌ","air",3],["صَاْبُوْنٌ","soap",3],
-    ["خُبْزٌ","bread",3],["لَحْمٌ","meat",3],
-    ["غَدَاْءٌ","lunch",3],["ضَيْفٌ","guest",3],
-    ["صَدِيْقٌ","friend",3],["رَسُوْلٌ","messenger",3],
-    ["قُرْآنٌ","Qur'an",3],["كَعْبَةٌ","Kaaba",3],
-    ["صَلَاْةٌ","prayer",3],["فَجْرٌ","fajr ",3],
-    ["ظُهْرٌ","duhr",3],["عَصْرٌ","asr",3],
-    ["مَغْرِبٌ","maghrib",3],["عِشَاْءٌ","isha",3],
-
-    // LESSON 4
-
-    ["غُرْفَةٌ","room",4],["حَمَّامٌ","bathroom",4],
-    ["مَطْبَخٌ","kitchen",4],["سَاعَةٌ","clock / watch",4],
-    ["مَدْرَسَةٌ","school",4],["فَصْلٌ","classroom",4],
-    ["مِرْحَاضٌ","toilet",4],["سَمَاءٌ","sky",4],
-    ["يَابَانُ","Japan",4],["صِيْنٌ","China",4],
-    ["هِنْدٌ","India",4],["خَرَجَ","he went out",4],
-    ["ذَهَبَ","he went",4],["أَيْنَ","where",4],
-    ["الفِلِبِّينُ", "Philippines", 4],["المُدِيرُ", "headmaster", 4], ["الجَامِعَةُ", "university", 4], ["الدُّكَّانُ", "market", 4],
-    ["فِي","in",4],["عَلَى","on",4],
-    ["إِلَى","to",4],["مِنْ","from",4],
-    ["أَنَا","I",4],["أَنْتَ","you (masculine)",4],
-    ["هُوَ","he",4],["هِيَ","she",4]
-];
-
-
-// WORDS WITHOUT HARAKAT
+// WORDS WITHOUT HARAKAT (MADE WITH AI)
 
 function removeHarakat(word) {
+    // Remove Arabic vowel marks and other diacritical marks from a word.
     return word.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, "");
 }
 
+// Create a second copy of the vocabulary for the no-harakat display option.
 const wordsWithoutHarakat = words.map(([arabic, english, lesson]) => [
     removeHarakat(arabic),
     english,
     lesson
 ]);
 
+// Link each original Arabic word to its no-harakat version for quick lookup.
 const arabicWithoutHarakat = new Map(
     words.map((word, index) => [
         word[0],
@@ -102,38 +23,33 @@ const arabicWithoutHarakat = new Map(
 
 // HARAKAT SETTING
 
+// Read the user's saved harakat preference; the default is to show harakat.
 let showHarakat = localStorage.getItem("showHarakat") !== "false";
 
 function getArabicDisplay(arabic) {
+    // Return the original word when harakat are enabled.
     if (showHarakat) {
         return arabic;
     }
 
+    // Fall back to removing harakat directly if the word is not in the map.
     return arabicWithoutHarakat.get(arabic) ?? removeHarakat(arabic);
 }
 
 
-// LESSON NAMES
-
-const lessonNames = {
-    0: "All words",
-    1: "Lesson 1 (pp 5–11)",
-    2: "Lesson 2 (pp 12–13)",
-    3: "Lesson 3 (pp 14–20)",
-    4: "Lesson 4 (pp 21–24)"
-};
-
-
 // SIMPLE HELPERS
 
+// Shorten document queries by using CSS selectors in one place.
 const getElement = (selector) => document.querySelector(selector);
 
 function shuffle(items) {
+    // Copy the array before shuffling so the original word order is unchanged.
     const shuffled = [...items];
 
     for (let index = shuffled.length - 1; index > 0; index--) {
         const randomIndex = Math.floor(Math.random() * (index + 1));
 
+        // Swap the current item with a randomly selected earlier item.
         [shuffled[index], shuffled[randomIndex]] =
             [shuffled[randomIndex], shuffled[index]];
     }
@@ -144,35 +60,42 @@ function shuffle(items) {
 function getWordsForLesson() {
     const lessonNumber = Number(getElement("#lesson").value);
 
+    // Lesson 0 represents the complete vocabulary.
     if (lessonNumber === 0) {
         return words;
     }
 
+    // Return only words whose lesson number matches the selected lesson.
     return words.filter((word) => word[2] === lessonNumber);
 }
 
 
 // GAME SETTINGS
 
+// Track the active game mode and the shared flashcard/quiz progress.
 let gameMode = "flash";
 let deck = [];
 let cardIndex = 0;
 let knownWords = 0;
 let firstSide = "arabic";
 
+// Flashcards use these values to track repeats and the current learning round.
 let wordsToRepeat = [];
 let totalWords = 0;
 let roundNumber = 1;
 let isCardFlipped = false;
 
 
-// LOCAL STORAGE
+// LOCAL STORAGE (LOT OF HELP FROM AI)
 
+// Give the flashcard progress entry a stable name in local storage.
 const FLASH_SAVE_KEY = "arabicFlashProgress";
 
 function saveFlashProgress() {
+    // Match and quiz progress do not need to be saved.
     if (gameMode !== "flash") return;
 
+    // Store enough state to restore the exact card and repeat count.
     const progress = {
         lesson: Number(getElement("#lesson").value),
         deck,
@@ -192,6 +115,7 @@ function saveFlashProgress() {
 function loadFlashProgress() {
     const saved = localStorage.getItem(FLASH_SAVE_KEY);
 
+    // Starting with no saved data is a normal, successful case.
     if (!saved) return false;
 
     try {
@@ -213,6 +137,7 @@ function loadFlashProgress() {
             return false;
         }
 
+        // Restore saved values into the variables used by the game.
         deck = progress.deck;
         cardIndex = progress.cardIndex;
         knownWords = progress.knownWords;
@@ -225,6 +150,7 @@ function loadFlashProgress() {
         return true;
 
     } catch (error) {
+        // Invalid JSON or an unexpected saved structure should not break the page.
         console.error("Could not load flashcard progress:", error);
         return false;
     }
@@ -233,24 +159,11 @@ function loadFlashProgress() {
 
 // PAGE BUTTONS
 
-getElement("#lesson").innerHTML = Object.entries(lessonNames)
-    .map(([number, name]) =>
-        `<option value="${number}">${name}</option>`
-    )
-    .join("");
-
-getElement("#modes").innerHTML = [
-    ["flash", "Flashcards"],
-    ["match", "Match"],
-    ["quiz", "Quiz"]
-].map(([mode, name]) =>
-    `<button data-mode="${mode}">${name}</button>`
-).join("");
-
+// Connect each mode button to the game selector.
 document.querySelectorAll("[data-mode]").forEach((button) => {
     button.onclick = () => {
 
-        // Save before leaving flashcards
+        // Save flashcard progress before changing to another game mode.
         saveFlashProgress();
 
         gameMode = button.dataset.mode;
@@ -262,20 +175,21 @@ document.querySelectorAll("[data-mode]").forEach((button) => {
 
 // HARAKAT TOGGLE
 
+// Set the button label to match the preference loaded at startup.
 getElement("#harakat-toggle").textContent =
     showHarakat ? "Harakat: On" : "Harakat: Off";
 
 getElement("#harakat-toggle").onclick = () => {
 
+    // Switch the preference and save it for future page visits.
     showHarakat = !showHarakat;
 
-    // Remember the setting
     localStorage.setItem("showHarakat", showHarakat);
 
     getElement("#harakat-toggle").textContent =
         showHarakat ? "Harakat: On" : "Harakat: Off";
 
-    // Update currently visible Arabic words
+    // Update only currently visible Arabic words without rebuilding the screen.
     document.querySelectorAll("[data-arabic]").forEach((element) => {
 
         const originalWord = element.dataset.arabic;
@@ -289,7 +203,7 @@ getElement("#harakat-toggle").onclick = () => {
 
 getElement("#lesson").onchange = () => {
 
-    // Remove old lesson's saved flashcard session
+    // A saved flashcard session belongs to a lesson, so changing lessons starts fresh.
     localStorage.removeItem(FLASH_SAVE_KEY);
 
     startGame();
@@ -297,7 +211,7 @@ getElement("#lesson").onchange = () => {
 
 getElement("#shuf").onclick = () => {
 
-    // Shuffle starts a fresh flashcard session
+    // Shuffle creates a new flashcard deck and only resets it for flashcard mode.
     startGame(gameMode === "flash");
 };
 
@@ -306,18 +220,19 @@ getElement("#shuf").onclick = () => {
 
 function startGame(resetFlash = false) {
 
+    // Highlight the mode button that matches the selected game.
     document.querySelectorAll("[data-mode]").forEach((button) => {
         button.classList.toggle("on", button.dataset.mode === gameMode);
     });
 
     let resumed = false;
 
-    // Try to resume flashcard progress
+    // Flashcards can resume from saved progress unless the user explicitly resets them.
     if (gameMode === "flash" && !resetFlash) {
         resumed = loadFlashProgress();
     }
 
-    // Start fresh if there is no saved session
+    // Build a shuffled fresh deck when saved progress is unavailable or reset.
     if (!resumed) {
 
         if (gameMode === "flash" && resetFlash) {
@@ -335,6 +250,7 @@ function startGame(resetFlash = false) {
         isCardFlipped = false;
     }
 
+    // Dispatch to the renderer for the active game mode.
     if (gameMode === "flash") {
         showFlashcard();
 
@@ -347,17 +263,17 @@ function startGame(resetFlash = false) {
 }
 
 
-// FLASHCARDS
+// FLASHCARDS (LITTLE HELP FROM AI)
 
 function showFlashcard() {
 
-    // Save the current flashcard state
+    // Persist the state before rendering so refreshes do not lose the current card.
     saveFlashProgress();
 
-    // Check if the current round is finished
+    // The round is finished after every card in the current deck has been answered.
     if (cardIndex >= deck.length) {
 
-        // If there are words to repeat, start another round
+        // Words marked "Again" return in a shuffled repeat round.
         if (wordsToRepeat.length > 0) {
 
             deck = shuffle(wordsToRepeat);
@@ -375,7 +291,7 @@ function showFlashcard() {
             return;
         }
 
-        // All words have been learned
+        // Remove saved progress once the user completes every word.
         localStorage.removeItem(FLASH_SAVE_KEY);
 
         getElement("#app").innerHTML = `
@@ -397,6 +313,7 @@ function showFlashcard() {
 
     const word = deck[cardIndex];
 
+    // Prepare the Arabic and English faces in separate HTML fragments.
     const arabicSide = `
         <div class="big ar" data-arabic="${word[0]}">
             ${getArabicDisplay(word[0])}
@@ -407,6 +324,7 @@ function showFlashcard() {
     const front = firstSide === "arabic" ? arabicSide : englishSide;
     const back = firstSide === "arabic" ? englishSide : arabicSide;
 
+    // Render the card, progress label, and answer controls.
     getElement("#app").innerHTML = `
         <div class="row centered">
             <button id="change-direction">
@@ -436,7 +354,7 @@ function showFlashcard() {
         </div>
     `;
 
-    // Change Arabic / English direction
+    // Reverse the front and back faces and reset the card's flip state.
     getElement("#change-direction").onclick = () => {
 
         firstSide = firstSide === "arabic" ? "english" : "arabic";
@@ -449,7 +367,7 @@ function showFlashcard() {
     };
 
 
-    // Flip the card
+    // Toggle the CSS 3D flip class and remember that visual state.
     getElement("#flashcard").onclick = () => {
 
         isCardFlipped = !isCardFlipped;
@@ -460,7 +378,7 @@ function showFlashcard() {
     };
 
 
-    // Save this word for the next round
+    // Mark the current word for another round.
     getElement("#again").onclick = () => {
 
         wordsToRepeat.push(word);
@@ -473,7 +391,7 @@ function showFlashcard() {
     };
 
 
-    // This word is learned
+    // Count the current word as learned and advance to the next card.
     getElement("#got-it").onclick = () => {
 
         knownWords++;
@@ -487,16 +405,19 @@ function showFlashcard() {
 }
 
 
-// MATCH GAME
+// MATCH GAME (MOSTLY AI-GENERATED)
 
 function showMatchGame() {
 
+    // Use up to six words for a compact matching board.
     const selectedWords = deck.slice(0, 6);
 
+    // The match game tracks one selected tile and the remaining pair count.
     let selectedButton = null;
     let pairsLeft = selectedWords.length;
     let numberOfTries = 0;
 
+    // Build separate Arabic and English tiles with the same key for each word.
     const tiles = shuffle([
         ...selectedWords.map((word) => ({
             key: word[0],
@@ -535,13 +456,14 @@ function showMatchGame() {
 
     getElement("#new-round").onclick = startGame;
 
-
+    // Attach matching behavior to every tile in the board.
     document.querySelectorAll(".tile").forEach((button) => {
 
         button.onclick = () => {
 
             const currentTile = tiles[Number(button.dataset.index)];
 
+            // The first click selects a tile.
             if (selectedButton === null) {
 
                 selectedButton = button;
@@ -551,6 +473,7 @@ function showMatchGame() {
                 return;
             }
 
+            // Clicking the selected tile again cancels the selection.
             if (selectedButton === button) {
 
                 button.classList.remove("selected");
@@ -564,12 +487,14 @@ function showMatchGame() {
 
             numberOfTries++;
 
+            // A match needs the same word key and one Arabic plus one English tile.
             const isMatch =
                 firstTile.key === currentTile.key &&
                 firstTile.isArabic !== currentTile.isArabic;
 
             if (isMatch) {
 
+                // Mark matched tiles as completed and reduce the number of pairs left.
                 selectedButton.classList.remove("selected");
 
                 selectedButton.classList.add("done");
@@ -588,6 +513,7 @@ function showMatchGame() {
 
             } else {
 
+                // Briefly mark mismatched tiles before clearing their selected state.
                 button.classList.add("wrong");
 
                 const firstButton = selectedButton;
@@ -607,12 +533,14 @@ function showMatchGame() {
 }
 
 
-// QUIZ
+// QUIZ (MOSTLY AI-GENERATED)
 
 function showQuiz() {
 
+    // Limit the quiz to 15 questions even when the lesson contains more words.
     const questionCount = Math.min(deck.length, 15);
 
+    // Display the final score after all questions have been answered.
     if (cardIndex >= questionCount) {
 
         getElement("#app").innerHTML = `
@@ -628,8 +556,10 @@ function showQuiz() {
 
     const word = deck[cardIndex];
 
+    // Exclude the correct meaning before creating distractor answers.
     const otherWords = words.filter((item) => item[1] !== word[1]);
 
+    // Combine the correct answer with three shuffled incorrect answers.
     const answers = shuffle([
         word,
         ...shuffle(otherWords).slice(0, 3)
@@ -659,10 +589,12 @@ function showQuiz() {
 
             const isCorrect = button.dataset.answer === word[1];
 
+            // Increase the score only when the selected answer is correct.
             if (isCorrect) {
                 knownWords++;
             }
 
+            // Visually mark the selected answer and disable all answer buttons.
             button.classList.add(isCorrect ? "good" : "wrong");
 
             document.querySelectorAll(".options button").forEach((answerButton) => {
@@ -674,6 +606,7 @@ function showQuiz() {
                 }
             });
 
+            // Wait briefly so the result is visible before moving to the next question.
             setTimeout(() => {
 
                 cardIndex++;

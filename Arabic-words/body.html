@@ -12,16 +12,27 @@
     <h1>Arabic · Card Game</h1>
     <div class="sub">Vocabulary from the Madina Arabic book</div>
 
-    <div class="tabs" id="modes"></div>
+    <div class="tabs" id="modes">
+        <button data-mode="flash">Flashcards</button>
+        <button data-mode="match">Match</button>
+        <button data-mode="quiz">Quiz</button>
+    </div>
 
     <div class="row">
-        <select id="lesson"></select>
+        <select id="lesson">
+            <option value="0">All words</option>
+            <option value="1">Lesson 1 (pp 5–11)</option>
+            <option value="2">Lesson 2 (pp 12–13)</option>
+            <option value="3">Lesson 3 (pp 14–20)</option>
+            <option value="4">Lesson 4 (pp 21–24)</option>
+        </select>
         <button id="shuf">Shuffle</button>
         <button id="harakat-toggle">Harakat: On</button>
     </div>
 
     <div id="app"></div>
 
+    <script src="words-data.js"></script>
     <script src="words.js"></script>
 </body>
 </html>
